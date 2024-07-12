@@ -4,7 +4,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
 import { Role } from '../auth/roles.enum';
-import { CurrentUser } from '../auth/current-user.decorator';
+import { RequestUser } from '../auth/request-user.decorator';
 
 @Controller('users')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -36,7 +36,7 @@ export class UsersController {
   }
 
   @Get('profile/me')
-  getProfile(@CurrentUser() user: any) {
+  getProfile(@RequestUser() user: any) {
     return user;
   }
 }
